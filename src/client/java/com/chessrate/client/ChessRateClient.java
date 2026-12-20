@@ -76,7 +76,7 @@ public class ChessRateClient implements ClientModInitializer {
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (menuKey.consumeClick()) {
-				client.setScreen(new FxScreen());
+				client.gui.setScreen(new FxScreen());
 			}
 
 			KillFx.tick(client);

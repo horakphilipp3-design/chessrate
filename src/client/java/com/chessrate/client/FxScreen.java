@@ -12,7 +12,7 @@ final class FxScreen extends Screen {
 	private Button chessButton;
 
 	FxScreen() {
-		super(Component.literal("Kill-Effekte"));
+		super(Component.literal("Kill Effects"));
 	}
 
 	@Override
@@ -20,7 +20,7 @@ final class FxScreen extends Screen {
 		int cx = this.width / 2;
 		int top = this.height / 2 - 100;
 
-		Button title = this.addRenderableWidget(Button.builder(Component.literal("Kill-Effekte waehlen (Taste J)"), b -> {
+		Button title = this.addRenderableWidget(Button.builder(Component.literal("Pick a kill effect (key J)"), b -> {
 		}).pos(cx - 155, top).size(310, 20).build());
 		title.active = false;
 
@@ -38,7 +38,7 @@ final class FxScreen extends Screen {
 
 		int y = top + 28 + 3 * 24 + 6;
 
-		this.addRenderableWidget(Button.builder(Component.literal("Vorschau (4 Bloecke vor dir)"), b -> KillFx.preview())
+		this.addRenderableWidget(Button.builder(Component.literal("Preview (4 blocks ahead)"), b -> KillFx.preview())
 				.pos(cx - 155, y).size(310, 20).build());
 
 		this.killFxButton = this.addRenderableWidget(Button.builder(Component.literal(""), b -> {
@@ -53,7 +53,7 @@ final class FxScreen extends Screen {
 			this.refresh();
 		}).pos(cx + 5, y + 28).size(150, 20).build());
 
-		this.addRenderableWidget(Button.builder(Component.literal("Schliessen"), b -> this.onClose())
+		this.addRenderableWidget(Button.builder(Component.literal("Close"), b -> this.onClose())
 				.pos(cx - 155, y + 56).size(310, 20).build());
 
 		this.refresh();
@@ -68,8 +68,8 @@ final class FxScreen extends Screen {
 			}
 		}
 
-		this.killFxButton.setMessage(Component.literal("Kill-Effekte: " + (Config.killEffects ? "AN" : "AUS")));
-		this.chessButton.setMessage(Component.literal("Schach-Icons: " + (Config.chessIcons ? "AN" : "AUS")));
+		this.killFxButton.setMessage(Component.literal("Kill effects: " + (Config.killEffects ? "ON" : "OFF")));
+		this.chessButton.setMessage(Component.literal("Chess icons: " + (Config.chessIcons ? "ON" : "OFF")));
 	}
 
 	/** Das Spiel soll im Hintergrund weiterlaufen, damit du die Vorschau siehst. */

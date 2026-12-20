@@ -14,6 +14,8 @@ final class Config {
 	static int effect = 0;
 	static boolean chessIcons = true;
 	static boolean killEffects = true;
+	/** Angelegt: 0 Pet, 1 Wings, 2 Boots, 3 Bandana, 4 Aura. -1 = nichts. */
+	static final int[] equipped = {-1, -1, -1, -1, -1};
 
 	private Config() {
 	}
@@ -39,6 +41,11 @@ final class Config {
 			if (effect < 0 || effect >= KillFx.COUNT) {
 				effect = 0;
 			}
+
+			for (int i = 0; i < equipped.length; i++) {
+				int v = Integer.parseInt(p.getProperty("equip" + i, "-1"));
+				equipped[i] = (v >= 0 && v < 3) ? v : -1;
+			}
 		} catch (IOException | RuntimeException e) {
 			// kaputte Datei? Dann nehmen wir einfach die Standardwerte.
 		}
@@ -50,7 +57,11 @@ final class Config {
 			p.setProperty("effect", Integer.toString(effect));
 			p.setProperty("chessIcons", Boolean.toString(chessIcons));
 			p.setProperty("killEffects", Boolean.toString(killEffects));
-			p.store(out, "Chess Move Ratings + Kill Effects");
+
+			for (int i = 0; i < equipped.length; i++) {
+				p.setProperty("equip" + i, Integer.toString(equipped[i]));
+			}
+			p.store(out, "Chess Ratings + Kill Effects + Cosmetics");
 		} catch (IOException e) {
 			// egal, dann wird es halt nicht gespeichert
 		}

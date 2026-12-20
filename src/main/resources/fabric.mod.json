@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "chessrate",
 	"version": "${version}",
-	"name": "Chess Ratings & Kill Effects",
-	"description": "Schach-Zugbewertungen ueber getroffenen Spielern und 6 waehlbare Kill-Effekte (Taste J). Nur visuell, kein Vorteil.",
+	"name": "Chess Ratings, Kill FX & Cosmetics",
+	"description": "Chess move ratings, kill effects (J) and cosmetics like pets, wings and auras (#). Client-side only, no gameplay advantage.",
 	"authors": [
 		"GUMBi"
 	],

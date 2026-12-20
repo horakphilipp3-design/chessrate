@@ -65,6 +65,7 @@ public class ChessRateClient implements ClientModInitializer {
 	private static int lastRating = -1;
 
 	private static KeyMapping menuKey;
+	private static KeyMapping cosmeticsKey;
 
 	@Override
 	public void onInitializeClient() {
@@ -73,13 +74,20 @@ public class ChessRateClient implements ClientModInitializer {
 		// Taste J oeffnet das Kill-Effekte-Menue
 		KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
 		menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.chessrate.menu", InputConstants.KEY_J, category));
+		// Auf einer deutschen Tastatur ist das die #-Taste
+		cosmeticsKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.chessrate.cosmetics", InputConstants.KEY_BACKSLASH, category));
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (menuKey.consumeClick()) {
 				client.gui.setScreen(new FxScreen());
 			}
 
+			while (cosmeticsKey.consumeClick()) {
+				client.gui.setScreen(new CosScreen());
+			}
+
 			KillFx.tick(client);
+			Cosmetics.tick(client);
 		});
 
 		AttackEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
@@ -103,6 +111,7 @@ public class ChessRateClient implements ClientModInitializer {
 			}
 
 			KillFx.render(context);
+			Cosmetics.render(context);
 		});
 	}
 

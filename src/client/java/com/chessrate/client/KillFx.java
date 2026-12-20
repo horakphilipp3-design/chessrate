@@ -25,7 +25,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 final class KillFx {
 	static final int COUNT = 6;
 	static final String[] NAMES = {
-			"Laser-Augen", "Schwarzes Loch", "Sarg", "Blitzschlag", "Meteor", "Konfetti + GG"
+			"Laser Eyes", "Black Hole", "Coffin", "Lightning", "Meteor", "Confetti + GG"
 	};
 	/** Wie lange jeder Effekt laeuft (Millisekunden). */
 	private static final long[] DURATION = {3400, 3600, 4800, 1800, 2600, 3200};

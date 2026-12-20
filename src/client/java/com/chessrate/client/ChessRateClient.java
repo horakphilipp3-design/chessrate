@@ -4,9 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -17,6 +19,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -60,20 +64,46 @@ public class ChessRateClient implements ClientModInitializer {
 	private static final List<Popup> POPUPS = new ArrayList<>();
 	private static int lastRating = -1;
 
+	private static KeyMapping menuKey;
+
 	@Override
 	public void onInitializeClient() {
+		Config.load();
+
+		// Taste J oeffnet das Kill-Effekte-Menue
+		KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
+		menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.chessrate.menu", InputConstants.KEY_J, category));
+
+		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			while (menuKey.consumeClick()) {
+				client.setScreen(new FxScreen());
+			}
+
+			KillFx.tick(client);
+		});
+
 		AttackEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
 			Minecraft mc = Minecraft.getInstance();
 
 			// Nur auf dem Client reagieren (nicht auf dem internen Singleplayer-Server)
 			if (player == mc.player && entity instanceof Player && entity != mc.player) {
-				addPopup(entity);
+				if (Config.chessIcons) {
+					addPopup(entity);
+				}
+
+				KillFx.onHit(entity);
 			}
 
 			return InteractionResult.PASS;
 		});
 
-		LevelRenderEvents.COLLECT_SUBMITS.register(ChessRateClient::render);
+		LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
+			if (Config.chessIcons) {
+				render(context);
+			}
+
+			KillFx.render(context);
+		});
 	}
 
 	private static void addPopup(Entity target) {

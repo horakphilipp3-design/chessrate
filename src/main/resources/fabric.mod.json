@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "chessrate",
 	"version": "${version}",
-	"name": "Chess Move Ratings",
-	"description": "Zeigt beim Schlagen eines Spielers zufaellig eine Schach-Zugbewertung (Brilliant, Blunder, ...) als Icon ueber seinem Kopf.",
+	"name": "Chess Ratings & Kill Effects",
+	"description": "Schach-Zugbewertungen ueber getroffenen Spielern und 6 waehlbare Kill-Effekte (Taste J). Nur visuell, kein Vorteil.",
 	"authors": [
 		"GUMBi"
 	],
